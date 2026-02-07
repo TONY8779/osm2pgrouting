@@ -31,6 +31,9 @@ FILE(GLOB osm2pgrouting_lib_SOURCES "${CMAKE_SOURCE_DIR}/src/*/*.cpp")
 # Boost
 #---------------------------------------------
 #---------------------------------------------
+if(POLICY CMP0167)
+  cmake_policy(SET CMP0167 NEW)
+endif()
 find_package(Boost ${BOOST_MINIMUM_VERSION} REQUIRED COMPONENTS program_options)
 if (NOT Boost_VERSION_MACRO)
   set(Boost_VERSION_MACRO ${Boost_VERSION})
